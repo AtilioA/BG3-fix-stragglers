@@ -1,9 +1,11 @@
+local TeleportPartyToYouChannel = Ext.Net.CreateChannel(ModuleUUID, "FS_TeleportPartyToYou")
+
 ---@param skipChecks boolean|nil
 ---@return nil
 local function FS_SendTeleportPartyToYou(skipChecks)
     skipChecks = skipChecks or MCM.Get("always_force_teleport")
 
-    Ext.Net.PostMessageToServer("FS_TeleportPartyToYou", Ext.Json.Stringify({ skipChecks = skipChecks }))
+    TeleportPartyToYouChannel:SendToServer({ skipChecks = skipChecks })
 end
 
 -- Register event button callbacks

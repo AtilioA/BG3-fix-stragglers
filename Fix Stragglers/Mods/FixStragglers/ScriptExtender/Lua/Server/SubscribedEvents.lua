@@ -11,10 +11,6 @@ function SubscribedEvents:SubscribeToEvents()
         end
     end
 
-    FSDebug(2,
-        "Subscribing to events with JSON config: " ..
-        Ext.Json.Stringify(Mods.BG3MCM.MCMAPI:GetAllModSettings(ModuleUUID), { Beautify = true }))
-
     -- Event subscriptions
     Events.Osiris.CastedSpell:Subscribe(conditionalWrapper(EHandlers.OnCastedSpell))
 
@@ -30,7 +26,7 @@ function SubscribedEvents:SubscribeToEvents()
         JumpHandlerInstance:RemoveAllJumpBoostingStatusesFromCompanion(target)
     end)
 
-    Ext.RegisterNetListener("FS_TeleportPartyToYou", conditionalWrapper(EHandlers.OnTPYButtonPress))
+    Ext.Net.CreateChannel(ModuleUUID, "FS_TeleportPartyToYou"):SetHandler(conditionalWrapper(EHandlers.OnTPYButtonPress))
 
     Ext.Osiris.RegisterListener("LevelGameplayStarted", 2, "after", function(levelName, isEditorMode)
         -- Timer to check for distant party members, regardless of jump

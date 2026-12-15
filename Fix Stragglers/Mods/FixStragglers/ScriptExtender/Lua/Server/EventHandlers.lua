@@ -6,7 +6,7 @@ function EHandlers.OnCastedSpell(params)
     end
 end
 
-function EHandlers.OnTPYButtonPress(call, payload, peerID)
+function EHandlers.OnTPYButtonPress(payload, peerID)
     if not peerID then
         FSWarn(0, "Invalid peerID, aborting teleport.")
         return
@@ -17,13 +17,7 @@ function EHandlers.OnTPYButtonPress(call, payload, peerID)
         return
     end
 
-    local parsedPayload = Ext.Json.Parse(payload)
-    if not parsedPayload then
-        FSWarn(0, "Invalid parsed payload, aborting teleport.")
-        return
-    end
-
-    local skipChecks = parsedPayload.skipChecks
+    local skipChecks = payload.skipChecks
 
     local userID = VCHelpers.Net:PeerToUserID(peerID)
     local userCharacter = VCHelpers.Net:GetUserCharacterUUID(userID)
